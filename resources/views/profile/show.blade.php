@@ -6,8 +6,8 @@
     <div class="col-lg-4">
         <div class="card stat-card text-center p-4">
             <div class="mb-3">
-                @if($user->profile_picture)
-                    <img src="{{ Storage::url($user->profile_picture) }}" class="rounded-circle border border-3 border-primary"
+                @if($user->profile_picture_base64)
+                    <img src="{{ $user->profile_picture_base64 }}" class="rounded-circle border border-3 border-primary"
                          width="110" height="110" style="object-fit:cover;">
                 @else
                     <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold mx-auto"
@@ -75,8 +75,8 @@
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-semibold">Profile Picture</label>
-                            <input type="file" name="profile_picture" class="form-control" accept="image/*">
-                            <small class="text-muted">Max 2MB. JPG, PNG, GIF allowed.</small>
+                            <input type="file" name="profile_picture" class="form-control" accept="image/jpeg,image/jpg,image/png">
+                            <small class="text-muted">Max 2MB. JPEG or PNG only.</small>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">New Password <small class="text-muted">(leave blank to keep)</small></label>

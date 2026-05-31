@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -19,11 +18,12 @@ class ProfileController extends Controller
         $user = Auth::user();
 
         $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'required|email|unique:users,email,' . $user->id,
-            'address' => 'nullable|string|max:255',
-            'gender'  => 'nullable|in:Male,Female,Other',
-            'phone'   => 'nullable|string|max:20',
+            'name'             => 'required|string|max:255',
+            'email'            => 'required|email|unique:users,email,' . $user->id,
+            'address'          => 'nullable|string|max:255',
+            'gender'           => 'nullable|in:Male,Female,Other',
+            'phone'            => 'nullable|string|max:20',
+            'profile_picture'  => 'nullable|image|mimes:jpeg,jpg,png|max:2048',
         ]);
 
         $data = $request->only('name', 'email', 'address', 'gender', 'phone');
@@ -34,11 +34,10 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('profile_picture')) {
-            $request->validate(['profile_picture' => 'image|max:2048']);
-            if ($user->profile_picture) {
-                Storage::disk('public')->delete($user->profile_picture);
-            }
-            $data['profile_picture'] = $request->file('profile_picture')->store('profiles', 'public');
+            $file     = $request->file('profile_picture');
+            $mime     = $file->getMimeType();
+            $base64   = base64_encode(file_get_contents($file->getRealPath()));
+            $data['profile_picture_base64'] = 'data:' . $mime . ';base64,' . $base64;
         }
 
         $user->update($data);

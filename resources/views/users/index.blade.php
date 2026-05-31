@@ -23,8 +23,8 @@
                         <td>{{ $i + 1 }}</td>
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                @if($user->profile_picture)
-                                    <img src="{{ Storage::url($user->profile_picture) }}" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
+                                @if($user->profile_picture_base64)
+                                    <img src="{{ $user->profile_picture_base64 }}" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
                                 @else
                                     <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;font-size:12px;">
                                         {{ strtoupper(substr($user->name,0,1)) }}

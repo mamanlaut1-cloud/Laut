@@ -71,8 +71,8 @@
             <h6 class="mb-0 fw-semibold text-muted">@yield('title', 'Dashboard')</h6>
         </div>
         <div class="d-flex align-items-center gap-2">
-            @if(Auth::user()->profile_picture)
-                <img src="{{ Storage::url(Auth::user()->profile_picture) }}" class="rounded-circle" width="36" height="36" style="object-fit:cover;">
+            @if(Auth::user()->profile_picture_base64)
+                <img src="{{ Auth::user()->profile_picture_base64 }}" class="rounded-circle" width="36" height="36" style="object-fit:cover;">
             @else
                 <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;font-size:14px;">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
